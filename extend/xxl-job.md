@@ -32,7 +32,7 @@ ALTER TABLE `xxl_job_info`
 ### pushplus
 pushplus.token=你的token
 pushplus.topic=群组编码（可选）
-### wechat / app / extension / webhook / clawbot / qq / cp / mail / sms / voice，多个渠道用逗号分隔
+### wechat / app / extension / webhook / clawbot / cmcc / qq / cp / mail / sms / voice，多个渠道用逗号分隔
 pushplus.channel=wechat
 ### webhook、企业微信应用、邮箱等渠道编码，多个渠道时与 channel 一一对应
 pushplus.option=

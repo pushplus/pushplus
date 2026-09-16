@@ -1,7 +1,10 @@
-# pushplus 消息接口文档 V1.17
+# pushplus 消息接口文档 V1.18
 
 ::: details 点击展开版本更新日志
 
+> 1.18 接口更新日期：2026-09-14\
+> 增加新消息ClawBot渠道
+>
 > 1.17 接口更新日期：2026-08-26\
 > 增加QQ机器人渠道
 >
@@ -103,6 +106,7 @@ app | 免费 | App渠道；支持安卓、鸿蒙、iOS系统；具体参考[APP�
 extension | 免费 | 插件，支持浏览器扩展插件和桌面应用程序；具体参考[浏览器插件使用教程](../extend/extension.md) [桌面应用程序使用教程](../extend/desktop.md)
 webhook | 免费 | 第三方webhook；企业微信、钉钉、飞书、bark、Gotify、腾讯轻联、集简云、server酱、IFTTT、WxPusher；[webhook机器人推送](../extend/webhook.md)
 clawbot | 免费 | 微信ClawBot；具体参考[微信ClawBot渠道使用说明](../channel/clawbot.md)
+cmcc | 免费 | 新消息ClawBot；仅支持中国移动用户；具体参考[新消息ClawBot渠道使用说明](../channel/cmcc.md)
 qq | 免费 | QQ机器人；支持发给自己和QQ群；具体参考[QQ机器人渠道使用说明](../channel/qq.md)
 cp | 免费 | 企业微信应用；具体参考[企业微信应用推送](../extend/cp.md)
 mail | 免费 | 邮箱；具体参考[邮件渠道使用说明](../extend/mail.md)
@@ -555,3 +559,24 @@ GET请求受限于URL长度，content参数内容不宜太长。大段内容请�
 2. 发送到QQ群时不支持同时指定 topic 或 to。一对多、好友消息请不要填写 option。
 3. 建议使用 txt 或 markdown 模板。txt 会完整展示正文；markdown 走 QQ 原生 Markdown（不支持代码块和 HTML）。其他模板仅摘要展示，详情需点开链接查看。
 4. 渠道值使用 `qq`。具体绑定和群配置步骤见[QQ机器人渠道使用说明](../channel/qq.md)。
+
+#### 示例十六，使用新消息ClawBot渠道的例子
+- 请求地址：http://www.pushplus.plus/send
+- 请求方式：POST
+- 请求内容：
+
+```
+{
+    "token":"{token}",
+    "title":"标题",
+    "content":"消息内容",
+    "channel":"cmcc",
+    "template":"txt"
+}
+```
+
+- 说明：
+1. 需先在个人中心->渠道配置->新消息ClawBot中填写 Channel API Key 完成绑定。仅支持中国移动用户。
+2. 渠道值使用 `cmcc`，不需要填写 option。
+3. 建议使用 txt 模板。其他模板会转成纯文本摘要，详情需点开链接查看。
+4. 具体绑定步骤见[新消息ClawBot渠道使用说明](../channel/cmcc.md)。

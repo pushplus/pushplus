@@ -12,6 +12,7 @@ app | 免费 | App渠道；支持安卓、鸿蒙、iOS系统 | [APP渠道使用�
 extension | 免费 | 插件渠道；支持浏览器扩展插件和桌面应用程序 | [浏览器插件使用教程](../extend/extension.md)   [桌面应用程序使用教程](../extend/desktop.md)
 webhook | 免费 | 第三方webhook渠道；企业微信、钉钉、飞书、bark、Gotify、腾讯轻联、集简云、server酱、IFTTT、WxPusher、自定义；| [webhook渠道配置](../extend/webhook.md)
 clawbot | 免费 | 微信ClawBot渠道 | [微信ClawBot渠道使用说明](../channel/clawbot.md)
+cmcc | 免费 | 新消息ClawBot渠道；仅支持中国移动用户，短信形式推送 | [新消息ClawBot渠道使用说明](../channel/cmcc.md)
 qq | 免费 | QQ机器人渠道；支持发给自己和QQ群 | [QQ机器人渠道使用说明](../channel/qq.md)
 cp | 免费 | 企业微信应用渠道 | [企业微信应用配置](../extend/cp.md)
 mail | 免费 | 邮箱渠道 | [邮件渠道使用说明](../extend/mail.md)

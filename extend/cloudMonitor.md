@@ -99,3 +99,6 @@ template | 是 | 固定填写cloudMonitor
 　&emsp;&emsp;事件监控参考阿里云文档：<a href="https://help.aliyun.com/document_detail/87929.html?spm=a2c4g.11186623.6.658.
 180d2d5aPpX6Jm" target="_blank">https://help.aliyun.com/document_detail/87929.html?spm=a2c4g.11186623.6.658.
 180d2d5aPpX6Jm </a>
+
+## 一个回调地址发到多个渠道
+　&emsp;&emsp;阿里云监控只能填写一个报警回调地址。如果希望同一条告警同时发到微信、企业微信、钉钉或邮件，不必再自建中转服务，用会员功能[消息规则](/function/rule.md)即可把这一次 Webhook 拆成多渠道消息。回调地址仍然只填原来的 `https://www.pushplus.plus/send/{token}?template=cloudMonitor`。

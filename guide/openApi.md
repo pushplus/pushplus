@@ -1,7 +1,13 @@
-# pushplus 开放接口文档 V1.17
+# pushplus 开放接口文档 V1.19
 
 ::: details 点击展开版本更新日志
 
+> 1.19 接口更新日期：2026-09-14\
+> 增加新消息ClawBot渠道相关接口
+>
+> 1.18 接口更新日期：2026-09-11\
+> 增加消息规则和触发记录相关接口
+>
 > 1.17 接口更新日期：2026-08-26\
 > 增加QQ机器人渠道相关接口
 >
@@ -73,7 +79,7 @@
 :::
 
 ## 文档说明
-&nbsp;&nbsp;&nbsp;&nbsp;为了更方便的让用户使用pushplus功能，现将原本需要在界面上操作的功能开放出来，包括消息、用户、群组、设置等能力。原本发送消息的接口是通过用户token来调用的，考虑到这种方式安全性较低，容易泄露，所以本次开放的接口采用AccessKey的校验方式。在请求接口的时候，需要在header中带上key名为“access-key”的内容，否则会请求失败。
+&nbsp;&nbsp;&nbsp;&nbsp;为了更方便的让用户使用pushplus功能，现将原本需要在界面上操作的功能开放出来，包括消息、用户、群组、设置、消息规则等能力。原本发送消息的接口是通过用户token来调用的，考虑到这种方式安全性较低，容易泄露，所以本次开放的接口采用AccessKey的校验方式。在请求接口的时候，需要在header中带上key名为“access-key”的内容，否则会请求失败。
 
 &nbsp;&nbsp;&nbsp;&nbsp;由于开放接口权限较高，泄露后会给用户造成严重后果，所以默认是禁用状态，需要用户手动的在开发设置中开启，并在调用AccessKey接口之前配置好secretKey和安全IP地址。
 
@@ -1708,7 +1714,90 @@ haveContextToken | 字符串 | 是否有对话令牌
 type | 字符串 | 消息类型；1-文字，3-语音
 text | 字符串 | 消息内容
 
-## 九. QQ机器人接口
+## 九. 新消息ClawBot接口
+注：需先在手机 5G 消息的「新消息ClawBot」应用号中获取 Channel API Key，再调用绑定接口。发送消息时 channel 传 `cmcc`。仅支持中国移动用户。页面操作见[新消息ClawBot渠道使用说明](../channel/cmcc.md)。
+
+### 1. 绑定
+- 请求地址：https://www.pushplus.plus/api/open/cmcc/bind
+- 请求方式：POST
+- Content-Type: application/json
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数:
+```
+{
+  "apiKey": "ak_xxxxxxxxxxxxxxxx"
+}
+```
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+apiKey | 是 | 无 | 中国移动新消息 Channel API Key，必须以 `ak_` 或 `app_` 开头
+
+- 响应内容
+```
+{
+    "code": 200,
+    "msg": "绑定成功"
+}
+```
+
+### 2. 查询绑定状态
+- 请求地址：https://www.pushplus.plus/api/open/cmcc/info
+- 请求方式：GET
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: 无
+
+- 响应内容
+```
+{
+    "code": 200,
+    "msg": "执行成功",
+    "data": {
+        "bound": 1,
+        "apiKeyMasked": "ak_***xxx",
+        "createTime": "2026-09-14 10:20:00"
+    }
+}
+```
+- 响应字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+bound | 数字 | 是否已绑定；0-未绑定，1-已绑定
+apiKeyMasked | 字符串 | 脱敏后的 API Key
+createTime | 日期 | 绑定时间
+
+### 3. 解绑
+- 请求地址：https://www.pushplus.plus/api/open/cmcc/unbind
+- 请求方式：GET
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: 无
+
+- 响应内容
+```
+{
+    "code": 200,
+    "msg": "执行成功"
+}
+```
+
+### 4. 发送测试消息
+- 请求地址：https://www.pushplus.plus/api/open/cmcc/test
+- 请求方式：GET
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: 无
+
+- 响应内容
+```
+{
+    "code": 200,
+    "msg": "测试消息已发送"
+}
+```
+- 说明：未绑定会返回「未绑定新消息ClawBot」。测试成功后请到手机 5G 消息应用号中查看。
+
+## 十. QQ机器人接口
 注：需先在个人中心->渠道配置->QQ机器人中完成绑定。发送消息时 channel 传 `qq`，option 不填发给自己，填写配置编码则发送到对应QQ群。
 
 ### 1. 获取绑定链接
@@ -1998,7 +2087,7 @@ id | 是 | 无 | 配置编号
 }
 ```
 
-## 十. 功能设置接口
+## 十一. 功能设置接口
 ### 1. 获取默认配置列表
 - 请求地址：https://www.pushplus.plus/api/open/setting/listUserDefault
 - 请求方式：POST
@@ -2054,7 +2143,7 @@ list | 数组 | 邮箱列表
 参数名称 | 类型 | 说明
 ---|--- | ---
 id | 数字 | 默认配置编号
-channel | 字符串 | 渠道编码；wechat-微信公众号,cp-企业微信应用,webhook-第三方webhook,mail-邮件,sms-短信,voice-语音,extension-插件,qq-QQ机器人
+channel | 字符串 | 渠道编码；wechat-微信公众号,cp-企业微信应用,webhook-第三方webhook,mail-邮件,sms-短信,voice-语音,extension-插件,clawbot-微信ClawBot,cmcc-新消息ClawBot,qq-QQ机器人
 channelTxt | 字符串 | 渠道名称
 updateTime | 字符串 | 更新时间
 name | 字符串 | 令牌名称
@@ -2091,7 +2180,7 @@ id | 是 | 无 | 默认配置编号
 参数名称 | 类型 | 说明
 ---|--- | ---
 id | 数字 | 默认配置编号
-channel | 字符串 | 渠道编码；wechat-微信公众号,cp-企业微信应用,webhook-第三方webhook,mail-邮件,sms-短信,voice-语音,extension-插件,qq-QQ机器人
+channel | 字符串 | 渠道编码；wechat-微信公众号,cp-企业微信应用,webhook-第三方webhook,mail-邮件,sms-短信,voice-语音,extension-插件,clawbot-微信ClawBot,cmcc-新消息ClawBot,qq-QQ机器人
 option | 字符串 | 渠道参数
 pre | 字符串 | 预处理编码
 updateTime | 字符串 | 更新时间
@@ -2116,7 +2205,7 @@ tokenId | 数字 | 消息令牌id；用户令牌为0
 
 参数名称 | 是否必填 | 默认值 | 说明
 ---|--- |--- | ---
-channel | 是 | 无 | 渠道编码；wechat-微信公众号,cp-企业微信应用,webhook-第三方webhook,mail-邮件,sms-短信,voice-语音,extension-插件,qq-QQ机器人
+channel | 是 | 无 | 渠道编码；wechat-微信公众号,cp-企业微信应用,webhook-第三方webhook,mail-邮件,sms-短信,voice-语音,extension-插件,clawbot-微信ClawBot,cmcc-新消息ClawBot,qq-QQ机器人
 option | 是 | 无 | 渠道参数
 pre | 是 | 无| 预处理编码
 tokenId | 是 | 无| 消息令牌id；用户令牌为0
@@ -2150,7 +2239,7 @@ tokenId | 是 | 无| 消息令牌id；用户令牌为0
 参数名称 | 是否必填 | 默认值 | 说明
 ---|--- |--- | ---
 id | 是 | 无 | 默认配置编号
-channel | 是 | 无 | 默认渠道；wechat-微信公众号,cp-企业微信应用,webhook-第三方webhook,mail-邮件,sms-短信,voice-语音,extension-插件,qq-QQ机器人
+channel | 是 | 无 | 默认渠道；wechat-微信公众号,cp-企业微信应用,webhook-第三方webhook,mail-邮件,sms-短信,voice-语音,extension-插件,clawbot-微信ClawBot,cmcc-新消息ClawBot,qq-QQ机器人
 option | 否 | 无 | 渠道参数；webhook和cp渠道需要填写具体的webhook编号或自定义编码
 pre | 否 | 无 | 预处理编码
 tokenId | 是 | 无 | 消息令牌id；用户令牌为0
@@ -2265,7 +2354,7 @@ forward | 是 | 无 | 微信渠道消息是否同步浏览器扩展插件接收�
 }
 ```
 
-## 十一. 好友功能接口
+## 十二. 好友功能接口
 ### 1. 获取个人二维码
 - 请求地址：https://www.pushplus.plus/api/open/friend/getQrCode?appId=wx3b5738bdds3c180&content=123&second=604800&scanCount=-1
 - 请求方式：GET
@@ -2513,7 +2602,7 @@ id | 是 | 无 | 黑名单记录ID（黑名单列表中的 id 字段）
 }
 ```
 
-## 十二. 预处理信息接口
+## 十三. 预处理信息接口
 注：预处理信息需开通会员才能使用
 
 ### 1. 获取预处理信息列表
@@ -2731,7 +2820,7 @@ message | 是 | 无 | 测试消息内容
 
 data中返回预处理后的消息内容。
 
-## 十三. 图片服务接口
+## 十四. 图片服务接口
 
 &nbsp;&nbsp;&nbsp;&nbsp;用于获取七牛云上传凭证、上传图片、查询已上传列表及主动删除。上传时使用「获取上传凭证」返回的 `uploadUrl` 与 `uploadToken`，按七牛云表单上传规范提交文件。仅支持图片类型，30 天有效期。
 
@@ -2889,3 +2978,712 @@ id | 是 | 无 | 图片 id
   "msg": "执行成功"
 }
 ```
+## 十五. 消息规则接口
+注：消息规则需开通会员后才能开启。开启后，消息接口和邮件推送（发到 `{令牌}@yp9.cn`）会先走规则匹配，再按规则改写标题、内容、渠道后发送。具体用法参考：[消息规则使用教程](../function/rule.md)
+
+单账号最多 20 条规则；单条规则最多 20 个模板变量、5 个发送目标。
+
+### 1. 获取消息规则列表
+- 请求地址：https://www.pushplus.plus/api/open/forwardRule/list
+- 请求方式：POST
+- Content-Type: application/json
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数:
+```
+{
+  "current": 1,
+  "pageSize": 20
+}
+```
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+current | 否 | 1 | 当前所在分页数
+pageSize |  否 | 20 | 每页大小，最大值为50
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "请求成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 20,
+    "total": 1,
+    "pages": 1,
+    "list": [
+      {
+        "id": 1,
+        "tokenId": -1,
+        "tokenName": "全部令牌",
+        "ruleName": "阿里云监控多渠道",
+        "sourceType": 1,
+        "sourceTypeName": "消息接口",
+        "status": 1,
+        "sort": 0,
+        "conditionExpr": "alertState == 'ALERT'",
+        "targetCount": 2,
+        "createTime": "2026-09-11 10:00:00"
+      }
+    ]
+  }
+}
+```
+- 响应字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+pageNum | 数字 | 当前页码
+pageSize | 数字 | 分页大小
+total | 数字 | 总行数
+pages | 数字 | 总页数
+list | 数组 | 消息规则列表
+
+- 消息规则列表字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+id | 数字 | 规则编号
+tokenId | 数字 | 绑定令牌；-1全部令牌，0用户令牌，大于0为消息令牌id
+tokenName | 字符串 | 绑定令牌的展示名
+ruleName | 字符串 | 规则名称
+sourceType | 数字 | 触发来源；0-全部，1-消息接口，2-邮件
+sourceTypeName | 字符串 | 触发来源名称
+status | 数字 | 状态；1-启用，0-停用
+sort | 数字 | 匹配顺序，越小越先匹配
+conditionExpr | 字符串 | 触发条件表达式；为空表示无条件命中
+targetCount | 数字 | 发送目标数量
+createTime | 日期 | 创建时间
+
+### 2. 消息规则详情
+- 请求地址：https://www.pushplus.plus/api/open/forwardRule/detail?ruleId=1
+- 请求方式：GET
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: url传参
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+ruleId | 是 | 无 | 规则编号
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "请求成功",
+  "data": {
+    "id": 1,
+    "tokenId": -1,
+    "ruleName": "阿里云监控多渠道",
+    "sourceType": 1,
+    "status": 1,
+    "sort": 0,
+    "conditionExpr": "alertState == 'ALERT'",
+    "condition": {
+      "logic": "and",
+      "items": [
+        {
+          "varName": "alertState",
+          "operator": "eq",
+          "value": "ALERT"
+        }
+      ]
+    },
+    "titleTemplate": "{{alertName}}",
+    "contentTemplate": "实例：{{instanceName}}，当前值：{{curValue}}",
+    "template": "html",
+    "pre": "",
+    "stopOnMatch": 0,
+    "limitPeriod": 0,
+    "limitCount": 0,
+    "activeStartTime": "",
+    "activeEndTime": "",
+    "activeWeekdays": "",
+    "remark": "阿里云监控告警同时发微信和企业微信",
+    "variables": [
+      {
+        "id": 1,
+        "ruleId": 1,
+        "varName": "alertName",
+        "sourceType": 3,
+        "extractType": 1,
+        "extractKey": "alertName",
+        "defaultValue": "云监控告警",
+        "sort": 0
+      }
+    ],
+    "targets": [
+      {
+        "id": 1,
+        "ruleId": 1,
+        "channel": "wechat",
+        "option": "",
+        "messageType": "one",
+        "topic": "",
+        "to": "",
+        "sort": 0
+      },
+      {
+        "id": 2,
+        "ruleId": 1,
+        "channel": "webhook",
+        "option": "qywx",
+        "messageType": "one",
+        "topic": "",
+        "to": "",
+        "sort": 1
+      }
+    ],
+    "createTime": "2026-09-11 10:00:00"
+  }
+}
+```
+- 响应字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+id | 数字 | 规则编号
+tokenId | 数字 | 绑定令牌；-1全部令牌，0用户令牌，大于0为消息令牌id
+ruleName | 字符串 | 规则名称
+sourceType | 数字 | 触发来源；0-全部，1-消息接口，2-邮件
+status | 数字 | 状态；1-启用，0-停用
+sort | 数字 | 匹配顺序，越小越先匹配
+conditionExpr | 字符串 | 运行期使用的触发条件表达式
+condition | 对象 | 图形化触发条件；为空说明这条规则用手写表达式
+titleTemplate | 字符串 | 消息标题模板；为空则用原始标题。支持`{{变量名}}`
+contentTemplate | 字符串 | 消息内容模板；为空则用原始内容。支持`{{变量名}}`
+template | 字符串 | 消息模板；html/markdown/txt/json，支持`{{变量名}}`
+pre | 字符串 | 预处理编码；渲染完内容后再加工，为空则不套预处理，支持`{{变量名}}`
+stopOnMatch | 数字 | 命中后是否不再匹配后续规则；1-是，0-否
+limitPeriod | 数字 | 频率限制周期，单位秒；0不限制
+limitCount | 数字 | 频率限制周期内最大触发次数；0不限制
+activeStartTime | 字符串 | 触发时间段开始，HH:mm；留空表示全天
+activeEndTime | 字符串 | 触发时间段结束，HH:mm；结束早于开始表示跨零点
+activeWeekdays | 字符串 | 触发星期，逗号分隔1-7；留空表示每天
+remark | 字符串 | 备注
+variables | 数组 | 模板变量
+targets | 数组 | 发送目标
+createTime | 日期 | 创建时间
+
+- 图形化触发条件字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+logic | 字符串 | 条件连接方式；and-全部满足，or-任一满足
+items | 数组 | 条件列表；为空表示无条件命中
+
+- 条件列表字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+varName | 字符串 | 参与比较的变量名，模板变量或内置变量
+operator | 字符串 | 运算符；eq等于、ne不等于、contains包含、notContains不包含、startsWith开头是、endsWith结尾是、regex正则匹配、gt大于、gte大于等于、lt小于、lte小于等于、in在列表中、notIn不在列表中、empty为空、notEmpty不为空
+value | 字符串 | 比较值；empty/notEmpty 时可为空；in/notIn 用逗号分隔
+
+- 模板变量字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+id | 数字 | 变量编号
+varName | 字符串 | 变量名，模板中用`{{变量名}}`引用。只能用字母或下划线开头的字母数字下划线组合
+sourceType | 数字 | 变量来源；1-请求头，2-Query参数，3-请求体，4-URL路径，5-主题（邮件）
+extractType | 数字 | 提取方式；1-序列化数据，2-正则表达式，3-JSONPath，4-原始全文
+extractKey | 字符串 | 键/正则/JSONPath表达式
+defaultValue | 字符串 | 提取不到时的默认值
+sort | 数字 | 提取顺序
+
+- 发送目标字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+id | 数字 | 目标编号
+channel | 字符串 | 发送渠道；为空则用用户默认渠道。wechat-微信公众号,app-App,extension-插件,webhook-第三方webhook,clawbot-微信ClawBot,cmcc-新消息ClawBot,qq-QQ机器人,cp-企业微信应用,mail-邮件,sms-短信,voice-语音。支持`{{变量名}}`
+option | 字符串 | 渠道配置编码，与send接口的option含义一致，支持`{{变量名}}`
+messageType | 字符串 | 消息类型；one-一对一，topic-一对多，friend-好友消息。支持`{{变量名}}`
+topic | 字符串 | 群组编码，一对多时使用，支持`{{变量名}}`
+to | 字符串 | 好友令牌，逗号分隔，好友消息时使用，支持`{{变量名}}`
+sort | 数字 | 发送顺序
+
+### 3. 新增消息规则
+- 请求地址：https://www.pushplus.plus/api/open/forwardRule/add
+- 请求方式：POST
+- Content-Type: application/json
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数:
+```
+{
+  "ruleName": "阿里云监控多渠道",
+  "tokenId": -1,
+  "sourceType": 1,
+  "status": 1,
+  "sort": 0,
+  "condition": {
+    "logic": "and",
+    "items": [
+      {
+        "varName": "alertState",
+        "operator": "eq",
+        "value": "ALERT"
+      }
+    ]
+  },
+  "titleTemplate": "{{alertName}}",
+  "contentTemplate": "实例：{{instanceName}}，当前值：{{curValue}}",
+  "template": "html",
+  "pre": "",
+  "stopOnMatch": 0,
+  "limitPeriod": 0,
+  "limitCount": 0,
+  "activeStartTime": "",
+  "activeEndTime": "",
+  "activeWeekdays": "",
+  "remark": "阿里云监控告警同时发微信和企业微信",
+  "variables": [
+    {
+      "varName": "alertName",
+      "sourceType": 3,
+      "extractType": 1,
+      "extractKey": "alertName",
+      "defaultValue": "云监控告警"
+    },
+    {
+      "varName": "alertState",
+      "sourceType": 3,
+      "extractType": 1,
+      "extractKey": "alertState",
+      "defaultValue": ""
+    },
+    {
+      "varName": "instanceName",
+      "sourceType": 3,
+      "extractType": 1,
+      "extractKey": "instanceName",
+      "defaultValue": ""
+    },
+    {
+      "varName": "curValue",
+      "sourceType": 3,
+      "extractType": 1,
+      "extractKey": "curValue",
+      "defaultValue": ""
+    }
+  ],
+  "targets": [
+    {
+      "channel": "wechat",
+      "option": "",
+      "messageType": "one"
+    },
+    {
+      "channel": "webhook",
+      "option": "qywx",
+      "messageType": "one"
+    }
+  ]
+}
+```
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+ruleName | 是 | 无 | 规则名称
+tokenId | 否 | -1 | 绑定令牌；-1全部令牌，0用户令牌，大于0为消息令牌id
+sourceType | 否 | 0 | 触发来源；0-全部，1-消息接口，2-邮件
+status | 否 | 1 | 状态；1-启用，0-停用
+sort | 否 | 0 | 匹配顺序，越小越先匹配
+condition | 否 | 无 | 图形化触发条件，优先级高于conditionExpr
+conditionExpr | 否 | 无 | 手写触发条件表达式，仅在没有图形化配置时使用；为空表示无条件命中
+titleTemplate | 否 | 无 | 消息标题模板；为空则用原始标题
+contentTemplate | 否 | 无 | 消息内容模板；为空则用原始内容
+template | 否 | html | 消息模板；html/markdown/txt/json，或`{{变量名}}`
+pre | 否 | 无 | 预处理编码；需已在预处理信息中创建，支持`{{变量名}}`
+stopOnMatch | 否 | 0 | 命中后是否不再匹配后续规则；1-是，0-否
+limitPeriod | 否 | 0 | 频率限制周期，单位秒；0不限制
+limitCount | 否 | 0 | 频率限制周期内最大触发次数；0不限制
+activeStartTime | 否 | 无 | 触发时间段开始，HH:mm
+activeEndTime | 否 | 无 | 触发时间段结束，HH:mm
+activeWeekdays | 否 | 无 | 触发星期，逗号分隔1-7，例如`1,2,3,4,5`
+remark | 否 | 无 | 备注
+variables | 否 | 无 | 模板变量列表
+targets | 否 | 无 | 发送目标列表；不传则按用户默认渠道发一条
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "执行成功"
+}
+```
+
+### 4. 修改消息规则
+- 请求地址：https://www.pushplus.plus/api/open/forwardRule/edit
+- 请求方式：POST
+- Content-Type: application/json
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: 同新增，需额外传入规则编号 `id`
+```
+{
+  "id": 1,
+  "ruleName": "阿里云监控多渠道",
+  "tokenId": -1,
+  "sourceType": 1,
+  "status": 1,
+  "sort": 0,
+  "titleTemplate": "{{alertName}}",
+  "contentTemplate": "实例：{{instanceName}}，当前值：{{curValue}}",
+  "template": "html",
+  "variables": [],
+  "targets": []
+}
+```
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+id | 是 | 无 | 规则编号
+其余字段 | 同新增 | 同新增 | 修改时会整体覆盖模板变量和发送目标
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "执行成功"
+}
+```
+
+### 5. 删除消息规则
+- 请求地址：https://www.pushplus.plus/api/open/forwardRule/delete?ruleId=1
+- 请求方式：DELETE
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: url传参
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+ruleId | 是 | 无 | 规则编号
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "执行成功"
+}
+```
+
+### 6. 启用停用消息规则
+- 请求地址：https://www.pushplus.plus/api/open/forwardRule/changeStatus?ruleId=1&status=1
+- 请求方式：GET
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: url传参
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+ruleId | 是 | 无 | 规则编号
+status | 是 | 无 | 状态；1-启用，0-停用
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "执行成功"
+}
+```
+
+### 7. 测试消息规则
+注：用模拟请求跑一遍变量提取与条件求值，不会真正发送消息。
+
+- 请求地址：https://www.pushplus.plus/api/open/forwardRule/test
+- 请求方式：POST
+- Content-Type: application/json
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数:
+```
+{
+  "sourceType": 1,
+  "contentType": "application/json",
+  "headers": {},
+  "query": {
+    "template": "cloudMonitor"
+  },
+  "body": "{\"alertName\":\"ECS-内存使用率\",\"alertState\":\"ALERT\",\"curValue\":\"97.39\",\"instanceName\":\"ecs-01\"}",
+  "title": "云监控",
+  "condition": {
+    "logic": "and",
+    "items": [
+      {
+        "varName": "alertState",
+        "operator": "eq",
+        "value": "ALERT"
+      }
+    ]
+  },
+  "titleTemplate": "{{alertName}}",
+  "contentTemplate": "实例：{{instanceName}}，当前值：{{curValue}}",
+  "template": "html",
+  "variables": [
+    {
+      "varName": "alertName",
+      "sourceType": 3,
+      "extractType": 1,
+      "extractKey": "alertName",
+      "defaultValue": "云监控告警"
+    },
+    {
+      "varName": "alertState",
+      "sourceType": 3,
+      "extractType": 1,
+      "extractKey": "alertState",
+      "defaultValue": ""
+    },
+    {
+      "varName": "instanceName",
+      "sourceType": 3,
+      "extractType": 1,
+      "extractKey": "instanceName",
+      "defaultValue": ""
+    },
+    {
+      "varName": "curValue",
+      "sourceType": 3,
+      "extractType": 1,
+      "extractKey": "curValue",
+      "defaultValue": ""
+    }
+  ]
+}
+```
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+sourceType | 否 | 1 | 模拟来源；1-消息接口，2-邮件
+contentType | 否 | 无 | 模拟请求的Content-Type
+headers | 否 | 无 | 模拟请求头，JSON对象
+query | 否 | 无 | 模拟Query参数，JSON对象
+body | 否 | 无 | 模拟请求体；邮件来源时作为邮件正文
+title | 否 | 无 | 模拟原始标题；邮件来源时作为邮件主题
+mailFrom | 否 | 无 | 模拟发件人，邮件来源时使用
+mailTo | 否 | 无 | 模拟收件人，邮件来源时使用，如 token@yp9.cn
+mailCc | 否 | 无 | 模拟抄送，邮件来源时使用
+condition | 否 | 无 | 图形化触发条件，优先级高于conditionExpr
+conditionExpr | 否 | 无 | 手写触发条件表达式
+titleTemplate | 否 | 无 | 通知标题模板
+contentTemplate | 否 | 无 | 通知正文模板
+template | 否 | 无 | 消息模板
+pre | 否 | 无 | 预处理编码
+variables | 否 | 无 | 模板变量
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "请求成功",
+  "data": {
+    "variables": {
+      "title": "云监控",
+      "content": "{\"alertName\":\"ECS-内存使用率\",\"alertState\":\"ALERT\",\"curValue\":\"97.39\",\"instanceName\":\"ecs-01\"}",
+      "alertName": "ECS-内存使用率",
+      "alertState": "ALERT",
+      "instanceName": "ecs-01",
+      "curValue": "97.39"
+    },
+    "matched": true,
+    "conditionExpr": "alertState == 'ALERT'",
+    "errorMessage": "",
+    "title": "ECS-内存使用率",
+    "content": "实例：ecs-01，当前值：97.39",
+    "template": "html"
+  }
+}
+```
+- 响应字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+variables | 对象 | 提取到的全部变量，含内置变量
+matched | 布尔 | 条件表达式求值结果
+conditionExpr | 字符串 | 图形化条件编译出来的表达式
+errorMessage | 字符串 | 条件求值失败时的错误信息
+title | 字符串 | 渲染后的通知标题
+content | 字符串 | 渲染后的通知正文
+template | 字符串 | 渲染后的消息模板
+
+### 8. 获取消息规则模式
+- 请求地址：https://www.pushplus.plus/api/open/forwardRule/setting
+- 请求方式：GET
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: 无
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "请求成功",
+  "data": {
+    "mode": 1
+  }
+}
+```
+- 响应字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+mode | 数字 | 消息规则总开关模式；0-关闭（推送与原来一致），1-开启，未命中时仍按默认方式推送，2-开启，未命中时不推送（返回“未命中任何消息规则”）
+
+### 9. 设置消息规则模式
+注：mode为1或2时需开通会员，否则返回“消息规则需开通会员后才能开启”。mode取值非法时返回“消息规则模式有误”。
+
+- 请求地址：https://www.pushplus.plus/api/open/forwardRule/setting?mode=1
+- 请求方式：GET
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: url传参
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+mode | 是 | 无 | 消息规则总开关模式；0-关闭（推送与原来一致），1-开启，未命中时仍按默认方式推送，2-开启，未命中时不推送
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "执行成功"
+}
+```
+
+### 10. 获取触发记录列表
+- 请求地址：https://www.pushplus.plus/api/open/forwardLog/list
+- 请求方式：POST
+- Content-Type: application/json
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数:
+```
+{
+  "current": 1,
+  "pageSize": 20,
+  "params": {
+    "ruleId": 1,
+    "matchResult": 1
+  }
+}
+```
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+current | 否 | 1 | 当前所在分页数
+pageSize |  否 | 20 | 每页大小，最大值为50
+ruleId | 否 | 无 | 按规则编号筛选
+matchResult | 否 | 无 | 匹配结果；0-条件不满足，1-已转发，2-频率限制，3-不在触发时间段，4-执行异常
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "请求成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 20,
+    "total": 1,
+    "pages": 1,
+    "list": [
+      {
+        "id": 1,
+        "ruleId": 1,
+        "ruleName": "阿里云监控多渠道",
+        "sourceType": 1,
+        "sourceTypeName": "消息接口",
+        "requestIp": "47.96.***.***",
+        "matchResult": 1,
+        "matchResultName": "已转发",
+        "shortCodes": "a01***648",
+        "errorMessage": "",
+        "createTime": "2026-09-11 10:12:00"
+      }
+    ]
+  }
+}
+```
+- 响应字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+pageNum | 数字 | 当前页码
+pageSize | 数字 | 分页大小
+total | 数字 | 总行数
+pages | 数字 | 总页数
+list | 数组 | 触发记录列表
+
+- 触发记录列表字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+id | 数字 | 记录编号
+ruleId | 数字 | 规则编号
+ruleName | 字符串 | 规则名称
+sourceType | 数字 | 触发来源；0-全部，1-消息接口，2-邮件
+sourceTypeName | 字符串 | 触发来源名称
+requestIp | 字符串 | 请求IP
+matchResult | 数字 | 匹配结果；0-条件不满足，1-已转发，2-频率限制，3-不在触发时间段，4-执行异常
+matchResultName | 字符串 | 匹配结果文案
+shortCodes | 字符串 | 消息短链码，命中转发后才有值
+errorMessage | 字符串 | 异常信息
+createTime | 日期 | 触发时间
+
+### 11. 查看触发记录详情
+- 请求地址：https://www.pushplus.plus/api/open/forwardLog/detail?logId=1
+- 请求方式：GET
+- (header) access-key: d7b******62f(获取到的AccessKey)
+- 请求参数: url传参
+- 请求参数说明
+
+参数名称 | 是否必填 | 默认值 | 说明
+---|--- |--- | ---
+logId | 是 | 无 | 记录编号
+
+- 响应内容
+```
+{
+  "code": 200,
+  "msg": "请求成功",
+  "data": {
+    "id": 1,
+    "ruleId": 1,
+    "ruleName": "阿里云监控多渠道",
+    "sourceType": 1,
+    "sourceTypeName": "消息接口",
+    "requestIp": "47.96.***.***",
+    "requestMethod": "POST",
+    "requestHeaders": "{}",
+    "requestQuery": "{\"template\":\"cloudMonitor\"}",
+    "requestBody": "{\"alertName\":\"ECS-内存使用率\",\"alertState\":\"ALERT\"}",
+    "variables": "{\"alertName\":\"ECS-内存使用率\",\"alertState\":\"ALERT\"}",
+    "matchResult": 1,
+    "matchResultName": "已转发",
+    "shortCodes": "a01***648",
+    "errorMessage": "",
+    "createTime": "2026-09-11 10:12:00"
+  }
+}
+```
+- 响应字段说明
+
+参数名称 | 类型 | 说明
+---|--- | ---
+id | 数字 | 记录编号
+ruleId | 数字 | 规则编号
+ruleName | 字符串 | 规则名称
+sourceType | 数字 | 触发来源；1-消息接口，2-邮件
+sourceTypeName | 字符串 | 触发来源名称
+requestIp | 字符串 | 请求IP
+requestMethod | 字符串 | 请求方法；邮件来源时为投递方式
+requestHeaders | 字符串 | 请求头快照，JSON；邮件来源时为邮件信封
+requestQuery | 字符串 | 请求参数快照，JSON
+requestBody | 字符串 | 请求body；邮件来源时为邮件正文
+variables | 字符串 | 提取到的变量，JSON
+matchResult | 数字 | 匹配结果；0-条件不满足，1-已转发，2-频率限制，3-不在触发时间段，4-执行异常
+matchResultName | 字符串 | 匹配结果文案
+shortCodes | 字符串 | 消息短链码
+errorMessage | 字符串 | 异常信息
+createTime | 日期 | 触发时间

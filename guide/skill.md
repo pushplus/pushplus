@@ -5,7 +5,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;pushplus Notification Skill **无需安装额外依赖**，智能体只要能使用 Shell / curl 即可。兼容 [OpenClaw（Claw）](https://docs.openclaw.ai/tools/skills) 和 [WorkBuddy](https://www.workbuddy.ai/) 等支持 `SKILL.md` 的客户端。\
 &nbsp;&nbsp;&nbsp;&nbsp;**只发消息**时提供 `PUSHPLUS_TOKEN` 即可；**调用开放接口**（查发送结果、管群组/好友/黑名单/渠道、绑定 ClawBot 等）还需要用户 token、`secretKey`，并用它们换取 `AccessKey`。仅有一个 pushToken 无法调用开放接口。
 
-当前版本：v1.3.2。技能市场：[ClawHub - pushplus-notification](https://clawhub.ai/pcstx/skills/pushplus-notification)
+当前版本：v1.3.5。技能市场：[ClawHub - pushplus-notification](https://clawhub.ai/pcstx/skills/pushplus-notification)
 
 ## 与 MCP Server 的区别
 
@@ -214,6 +214,7 @@ Skill 会按 [消息接口文档](/guide/api.md) 调用接口，常用参数如�
 | extension | 免费 | 浏览器插件 / 桌面应用程序 |
 | webhook | 免费 | 第三方 webhook，需填写渠道编码 option |
 | clawbot | 免费 | 微信 ClawBot，见[渠道说明](/channel/clawbot.md) |
+| cmcc | 免费 | 新消息 ClawBot，仅中国移动，见[渠道说明](/channel/cmcc.md) |
 | qq | 免费 | QQ 机器人，发给自己或 QQ 群，见[渠道说明](/channel/qq.md) |
 | cp | 免费 | 企业微信应用，需 option |
 | mail | 免费 | 邮箱，option 可选 |
@@ -226,7 +227,7 @@ Skill 会按 [消息接口文档](/guide/api.md) 调用接口，常用参数如�
 
 | 场景 | 建议模板 |
 | --- | --- |
-| 简单文本、ClawBot、QQ 机器人 | txt |
+| 简单文本、微信 ClawBot、新消息 ClawBot、QQ 机器人 | txt |
 | 报告 / 日志 | markdown |
 | 富文本 / 邮件 | html（默认） |
 | 结构化数据 | json |

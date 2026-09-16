@@ -77,7 +77,7 @@ Java版本需要本地安装JDK21。
       "args": [
         "-Dlogging.pattern.console=",
         "-jar",
-        "yourFilePath\\pushplus-mcp-1.0.5.jar"
+        "yourFilePath\\pushplus-mcp-1.0.9.jar"
       ],
       "env": {
         "PUSHPLUS_TOKEN": "替换为自己的token",
@@ -90,4 +90,4 @@ Java版本需要本地安装JDK21。
 
 - PUSHPLUS_TOKEN 替换为从pushplus官网上获取到的消息token或用户token
 - PUSHPLUS_SECRET_KEY 替换为pushplus开发设置中的SecretKey
-- yourFilePath\\pushplus-mcp-1.0.5.jar 修改为自己本地的文件路径
+- yourFilePath\\pushplus-mcp-1.0.9.jar 修改为自己本地的文件路径

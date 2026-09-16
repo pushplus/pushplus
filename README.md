@@ -84,6 +84,7 @@
 - [桌面应用程序使用教程](/extend/desktop.md) - 桌面客户端
 - [webhook渠道配置](/extend/webhook.md) - WebHook集成
 - [微信ClawBot渠道使用说明](/channel/clawbot.md) - ClawBot 渠道
+- [新消息ClawBot渠道使用说明](/channel/cmcc.md) - 新消息ClawBot 渠道
 - [QQ机器人渠道使用说明](/channel/qq.md) - QQ 机器人渠道
 - [企业微信应用配置](/extend/cp.md) - 企业微信集成
 - [邮件渠道配置](/extend/mail.md) - 邮件集成
