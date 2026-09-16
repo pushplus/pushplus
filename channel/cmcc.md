@@ -8,7 +8,7 @@
 ## 效果展示
 绑定并发送成功后，手机会在 5G 消息的「新消息ClawBot」应用号中收到推送，示意如下：
 
-![手机5G消息中收到pushplus推送的示意](../images/5.png)
+![手机5G消息中收到pushplus推送的示意](../images/cmcc-5.png)
 
 ## 操作流程
 
@@ -35,11 +35,11 @@
 ### 第二步：在 PC 站绑定
 登录 [pushplus 官网](https://www.pushplus.plus)，进入 **个人中心 → 渠道配置 → 新消息ClawBot**。未绑定时报如下空状态：
 
-![个人中心渠道配置中尚未绑定新消息ClawBot](../images/1.png)
+![个人中心渠道配置中尚未绑定新消息ClawBot](../images/cmcc-1.png)
 
 点击「立即绑定」，把上一步复制的 API Key 粘贴进去，再点「保存绑定」。
 
-![在PC站填写新消息ClawBot的API Key](../images/2.png)
+![在PC站填写新消息ClawBot的API Key](../images/cmcc-2.png)
 
 绑定成功后，页面会显示脱敏后的 API Key 和绑定时间：
 
@@ -50,7 +50,7 @@
 ### 第三步：在官网发送一条消息
 打开 [一对一消息](https://www.pushplus.plus/push1.html)，在「试一试」中填写标题和内容，消息模板建议选 `txt`，发送渠道选「新消息ClawBot」，点击「发送消息」。
 
-![PC站一对一消息页面选择新消息ClawBot发送](../images/4.png)
+![PC站一对一消息页面选择新消息ClawBot发送](../images/cmcc-4.png)
 
 一对多、好友消息同样把发送渠道选成「新消息ClawBot」。接收方也必须各自完成绑定，否则该用户收不到。
 
