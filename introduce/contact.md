@@ -25,7 +25,7 @@
 
 **唯一微信服务号：** \
  &nbsp;&nbsp;&nbsp; pushplus 推送加 \
-![微信公众号](../images/pushplus_mp.jpg)
+![微信公众号](../images/pc-pushplus_mp.jpg)
 
 **官方QQ交流群：**\
 一群：28619686 <a target="_blank" href="https://qm.qq.com/cgi-bin/qm/qr?k=t9IbRihvvusEIo7r6bgz-7QgEPOaH0OU&jump_from=webapi">![pushplus用户交流群](../images/group.png)</a> \

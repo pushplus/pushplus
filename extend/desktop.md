@@ -4,7 +4,7 @@
 
 　&emsp;&emsp;对于日常使用电脑办公的用户，pushplus开发了独立的桌面应用程序来接收消息，相比浏览器插件，免去了需要一直打开浏览器的限制。消息和浏览器插件共用一个渠道，共享请求接口次数。
 
-![](../images/5.png)
+![](../images/desktop-5.png)
 
 ## 安装
 
@@ -28,7 +28,7 @@ MacOS系统下载地址：[https://www.123865.com/s/3UMBjv-tGYUh](https://www.12
 - 可以在历史消息中查看收到的所有渠道消息，点击某条消息可以查看消息详情。
 - 当有新的插件渠道消息，历史消息中也会同步显示。
 
-![](../images/1.png)
+![](../images/desktop-1.png)
 
 3. 发送消息
 
@@ -43,13 +43,13 @@ MacOS系统下载地址：[https://www.123865.com/s/3UMBjv-tGYUh](https://www.12
 - 配置群组（一对多消息）、好友列表（好友消息）和渠道（webhook、短信、邮件、公众号）。
 - 推送有关的功能设置。
 
-![](../images/4.png)
+![](../images/desktop-4.png)
 
 5. 接收消息
 
 - 接收插件渠道（extension）的消息，有系统级弹框提醒和声音，点击可查看消息详情。
 
-![](../images/7.png)
+![](../images/desktop-7.png)
 
 ## 发送消息
 
@@ -71,7 +71,7 @@ MacOS系统下载地址：[https://www.123865.com/s/3UMBjv-tGYUh](https://www.12
 
 - 说明：同样支持一对一、一对多和好友消息。支持一个用户登录多台设备，一次请求会在多台设备上同时接收到。
 
-![](../images/2.png)
+![](../images/desktop-2.png)
 
 ## 同步接收微信渠道消息
 

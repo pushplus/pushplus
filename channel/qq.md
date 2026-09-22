@@ -11,18 +11,18 @@
    
 2. 使用QQ扫描页面上的二维码，添加机器人为好友即可绑定。如果扫码后没有自动绑定（例如已经是好友），请复制绑定码，私聊发给机器人。
 
-![](../images/2.png)
+![](../images/qq-2.png)
   
 3. 绑定成功后即可向自己推送消息，无需额外配置。发送渠道(channel)参数选择 qq，不填 option。
 
 ![](../images/qq-3.png)
 
-![](../images/4.png)
+![](../images/qq-4.png)
     
 
 4. 如需发送到QQ群：先将机器人拉进目标群，并在群内允许机器人主动消息；然后新增一条群配置，发送时把 option 填成该配置编码。
 
-   ![](../images/5.png) 
+   ![](../images/qq-5.png) 
  
 ## 接口请求示例
 - 请求地址：http://www.pushplus.plus/send/{token}
@@ -57,7 +57,7 @@
 2. 建议 template 使用 txt 或 markdown。txt 会完整展示正文；markdown 走 QQ 原生 Markdown。
 3. 渠道值使用 `qq`。
 
-![](../images/6.png)
+![](../images/qq-6.png)
 
 ## 其他说明
 1. 新增群配置时，该群必须允许机器人主动推送，且同一个QQ群只能创建一条配置。

@@ -152,7 +152,7 @@ Query参数 | URL 上的 title、template、topic | 序列化数据、正则
 http://www.pushplus.plus/send/{token}?template=cloudMonitor
 ``` 
 
-![阿里云监控报警规则](../images/c2.png)
+![阿里云监控报警规则](../images/rule-c2.png)
 
 ![报警回调只填一个地址](../images/rule-c1.png)
 

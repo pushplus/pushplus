@@ -12,18 +12,18 @@
 4. 每隔24小时，也需要有一次主动对话。
 
 ## 效果展示
-![](../images/5.png) 
+![](../images/clawbot-5.png) 
 
 ## 操作流程
 1. 个人中心->渠道配置->选择”微信ClawBot“，点击”立即绑定“。
 
-![](../images/1.png) 
+![](../images/clawbot-1.png) 
 
 2. 使用微信扫描生成的二维码； 
 
 3. 绑定成功后，主动发送一条消息到微信ClawBot上，点击“我已发送”按钮；
 
-![](../images/2.png) 
+![](../images/clawbot-2.png) 
 
 3. 监听状态显示“已激活”，就可以使用pushplus接口来推送消息了，发送渠道(channel)参数选择“clawbot”。
 
@@ -46,7 +46,7 @@
 
 - 说明：均支持一对一，一对多和好友消息。建议template使用txt。
 
-![](../images/4.png) 
+![](../images/clawbot-4.png) 
 
 ## 其他说明
 1. txt消息模板可以展示更多消息内容

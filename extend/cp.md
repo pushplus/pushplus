@@ -71,11 +71,11 @@
 2. 使用腾讯云函数
 1) 访问<a href="https://console.cloud.tencent.com/scf/list" target="_blank">腾讯云函数</a>，开通并新建一个函数。
 
-![](../images/1.png)
+![](../images/cpagent-1.png)
 
 2) 选择“从头开始”，函数类型选择“Web函数”，运行环境选择“Nodejs 18.15”
 
-![](../images/2.png)
+![](../images/cpagent-2.png)
 
 3) 函数代码中，修改“app.js”填入以下代码：
 ```
@@ -92,7 +92,7 @@ gateway({
 })
 ```
 
-![](../images/32.png)
+![](../images/cpagent-32.png)
 
 4)  函数代码中，修改“package.json”填入以下代码：
 ```
@@ -113,23 +113,23 @@ gateway({
 }
 ```
 
-![](../images/4.png)
+![](../images/cpagent-4.png)
 
 5) 函数URL配置中勾选“公网访问”，然后点击完成。
 
-![](../images/5.png)
+![](../images/cpagent-5.png)
 
 6) 打开刚创建的函数服务，在“函数管理”—>“函数代码”中修改编辑器的“自动安装依赖”为打开状态。
 
-![](../images/7.png)
+![](../images/cpagent-7.png)
 
 7) 在“函数配置”中点击“编辑”
 
-![](../images/6.png)
+![](../images/cpagent-6.png)
 
 8) 在编辑界面中勾选“固定公网出口IP”，以此来获取公网IP。
 
-![](../images/8.png)
+![](../images/cpagent-8.png)
 
 9) 等待一会就会生成出来固定公网IP了。复制这个IP，填入到企业微信的可信IP中。
 
@@ -141,11 +141,11 @@ gateway({
 
 11) 点击“函数URL”，复制访问路径中的公网地址，填入到pushplus企业微信应用配置的代理地址中去。
 
-![](../images/9.png)
+![](../images/cpagent-9.png)
  
 12) 保存后，即可正常使用企业微信渠道来发送消息了。
 
-![](../images/11.png)
+![](../images/cpagent-11.png)
 
 #### 四、在我的企业->微信插件->微信扫码关注
 　&emsp;&emsp;成功关注后就可以在微信中收到企业微信的消息了。
